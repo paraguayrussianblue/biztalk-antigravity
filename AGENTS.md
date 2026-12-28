@@ -22,7 +22,8 @@
 
 ## 2. 현재 프로젝트 구조 및 파일 역할
 
-현재 저장소는 **STEP 3(프론트엔드 구현) 완료 단계**이며, `backend/`·`frontend/` 전체 소스, `.venv/`, `backend/requirements.txt`가 구성되어 있습니다.
+현재 저장소는 **STEP 4(배포) 완료 단계**이며, `backend/`·`frontend/` 전체 소스, `.venv/`, `backend/requirements.txt`, `vercel.json`, `README.md`가 구성되어 있습니다.
+- **배포 URL**: https://biztalk-antigravity-sable.vercel.app/
 
 ```text
 biztalk_antigravity/
@@ -32,7 +33,8 @@ biztalk_antigravity/
 ├── .env                             # 환경 변수 및 API 키 (절대 열람/출력/커밋 금지)
 ├── .env.example                     # API 키 템플릿
 ├── .gitignore                       # Git 제외 규칙 (.env, .venv/, __pycache__/, test_results/ 등 포함)
-├── vercel.json                      # Vercel Services 배포 설정 (frontend/ + backend/ 동시 배포)
+├── vercel.json                      # Vercel Services 배포 설정 (frontend/ + backend/ 동시 배포, /docs 제외)
+├── README.md                        # 프로젝트 안내 문서 (배포 URL, 구조, API, 실행법)
 ├── .agents/
 │   ├── mcp_config.json              # 프로젝트 MCP 설정
 │   └── skills/
