@@ -79,8 +79,9 @@
         "dependencies": [
           "1"
         ],
-        "status": "pending",
-        "subtasks": []
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-12-28T07:24:34.346Z"
       },
       {
         "id": "7",
@@ -93,7 +94,7 @@
           "5",
           "6"
         ],
-        "status": "pending",
+        "status": "done",
         "subtasks": [
           {
             "id": 1,
@@ -101,9 +102,10 @@
             "description": "4종의 수신 대상 버튼 클릭 시 active 클래스를 토글하고, 입력창의 텍스트 유무를 확인하는 유효성 검사 로직을 작성합니다.",
             "dependencies": [],
             "details": "frontend/js/app.js에서 각 버튼에 이벤트 리스너를 등록하여 선택된 대상을 관리하고, 변환 버튼 클릭 시 텍스트 입력 여부를 체크하여 사용자에게 알림을 제공합니다.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "브라우저에서 버튼 클릭 시 색상 변경 확인 및 빈 텍스트 입력 시 경고 메시지 출력 여부를 확인합니다.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-28T07:24:34.328Z"
           },
           {
             "id": 2,
@@ -113,9 +115,10 @@
               1
             ],
             "details": "fetch API의 POST 메서드를 사용하여 JSON 데이터를 전송하고, 응답 데이터를 수신하여 처리하는 비동기 함수를 작성합니다. Content-Type 헤더 설정을 포함합니다.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "개발자 도구의 네트워크 탭을 통해 요청 페이로드와 응답 데이터 형식이 API 명세와 일치하는지 확인합니다.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-28T07:24:34.332Z"
           },
           {
             "id": 3,
@@ -125,9 +128,10 @@
               2
             ],
             "details": "CSS 클래스 제어를 통해 로딩 스피너를 노출하고, button.disabled 속성을 활용하여 API 응답이 오기 전까지 중복 요청을 방지하는 로직을 구현합니다.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "API 호출 중 버튼 클릭 불가 상태를 확인하고 로딩 애니메이션이 정상적으로 노출되는지 검증합니다.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-28T07:24:34.335Z"
           },
           {
             "id": 4,
@@ -138,9 +142,10 @@
               3
             ],
             "details": "innerText 또는 textContent를 사용하여 변환된 텍스트를 결과창에 삽입하고, try-catch 문을 통해 서버 에러나 네트워크 장애 시 사용자에게 적절한 피드백을 제공합니다.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "성공 시 결과 텍스트 노출을 확인하고, 서버 오류 상황을 강제하여 에러 문구가 정상적으로 표시되는지 확인합니다.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-28T07:24:34.338Z"
           },
           {
             "id": 5,
@@ -150,11 +155,13 @@
               4
             ],
             "details": "navigator.clipboard.writeText API를 사용하여 결과 텍스트를 복사하고, 복사 완료 시 사용자에게 알림을 표시합니다. 전체 사용자 흐름에 대한 통합 테스트를 수행합니다.",
-            "status": "pending",
+            "status": "done",
             "testStrategy": "복사 버튼 클릭 후 메모장에 붙여넣기를 수행하여 텍스트 일치 여부를 확인하고 전체 시나리오를 최종 점검합니다.",
-            "parentId": "undefined"
+            "parentId": "undefined",
+            "updatedAt": "2026-12-28T07:24:34.341Z"
           }
-        ]
+        ],
+        "updatedAt": "2026-12-28T07:24:34.341Z"
       },
       {
         "id": "8",
@@ -172,9 +179,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-28T06:20:17.755Z",
+      "lastModified": "2026-12-28T07:24:34.346Z",
       "taskCount": 8,
-      "completedCount": 5,
+      "completedCount": 7,
       "tags": [
         "master"
       ]

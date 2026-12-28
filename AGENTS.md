@@ -22,7 +22,7 @@
 
 ## 2. 현재 프로젝트 구조 및 파일 역할
 
-현재 저장소는 **STEP 2(백엔드 구현) 완료 단계**이며, `backend/` 전체 소스, `frontend/` 하위 디렉토리, `.venv/`, `backend/requirements.txt`가 구성되어 있습니다.
+현재 저장소는 **STEP 3(프론트엔드 구현) 완료 단계**이며, `backend/`·`frontend/` 전체 소스, `.venv/`, `backend/requirements.txt`가 구성되어 있습니다.
 
 ```text
 biztalk_antigravity/
