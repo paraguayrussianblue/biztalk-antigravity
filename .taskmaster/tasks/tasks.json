@@ -2,91 +2,96 @@
   "master": {
     "tasks": [
       {
-        "id": 1,
+        "id": "1",
         "title": "프로젝트 초기화 및 환경 설정",
         "description": "GitHub 저장소를 생성하고 프로젝트 디렉토리 구조와 환경 변수 설정을 완료합니다.",
         "details": "1. 'biztalk_antigravity' 이름으로 GitHub 레포지토리를 생성합니다. 2. PRD에 명시된 디렉토리 구조(backend, frontend 폴더 및 하위 폴더)를 생성합니다. 3. .gitignore 파일을 생성하여 .env, .venv, __pycache__ 등을 제외합니다. 4. .env 파일을 생성하고 UPSTAGE_API_KEY를 설정합니다.",
         "testStrategy": "ls -R 명령어로 디렉토리 구조를 확인하고, .gitignore에 .env가 포함되어 있는지 확인합니다.",
         "priority": "high",
         "dependencies": [],
-        "status": "pending",
-        "subtasks": []
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-12-28T05:38:29.354Z"
       },
       {
-        "id": 2,
+        "id": "2",
         "title": "백엔드 의존성 설치 및 가상환경 구성",
         "description": "Python 가상환경을 구축하고 필요한 라이브러리를 설치합니다.",
         "details": "1. backend/ 디렉토리 내에 python -m venv .venv로 가상환경을 생성합니다. 2. requirements.txt 파일을 작성합니다 (fastapi, uvicorn, langchain, langchain-upstage, python-dotenv, pydantic 포함). 3. pip install -r requirements.txt 명령어로 의존성을 설치합니다.",
         "testStrategy": "pip list 명령어를 통해 설치된 패키지 목록과 버전을 확인합니다.",
         "priority": "high",
         "dependencies": [
-          1
+          "1"
         ],
-        "status": "pending",
-        "subtasks": []
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-12-28T05:38:29.359Z"
       },
       {
-        "id": 3,
+        "id": "3",
         "title": "데이터 모델 및 프롬프트 템플릿 정의",
         "description": "API 통신을 위한 Pydantic 모델과 수신 대상별 프롬프트를 작성합니다.",
         "details": "1. backend/models/schemas.py에 ConvertRequest(text, target_audience)와 ConvertResponse(converted_text, target_audience, original_text) 클래스를 정의합니다. 2. backend/prompts/templates.py에 boss, colleague, client, team 4종에 대한 시스템 프롬프트 딕셔너리를 작성합니다.",
         "testStrategy": "Python 인터프리터에서 schemas.py와 templates.py를 import하여 데이터 구조가 올바른지 확인합니다.",
         "priority": "medium",
         "dependencies": [
-          2
+          "2"
         ],
-        "status": "pending",
-        "subtasks": []
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-12-28T06:20:17.745Z"
       },
       {
-        "id": 4,
+        "id": "4",
         "title": "Upstage Solar-Pro4 연동 로직 구현",
         "description": "LangChain과 Upstage API를 사용하여 말투 변환 핵심 기능을 구현합니다.",
         "details": "1. backend/services/tone_converter.py 파일을 생성합니다. 2. langchain_upstage의 ChatUpstage 클래스를 사용하여 model='solar-pro'를 설정합니다. 3. 입력 텍스트와 선택된 대상의 프롬프트를 결합하여 LLM을 호출하고 결과를 반환하는 함수를 작성합니다.",
         "testStrategy": "독립적인 테스트 스크립트를 작성하여 특정 입력값에 대해 LLM이 변환된 텍스트를 반환하는지 확인합니다.",
         "priority": "high",
         "dependencies": [
-          3
+          "3"
         ],
-        "status": "pending",
-        "subtasks": []
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-12-28T06:20:17.749Z"
       },
       {
-        "id": 5,
+        "id": "5",
         "title": "FastAPI 라우터 및 메인 서버 구축",
         "description": "API 엔드포인트를 생성하고 CORS 및 정적 파일 라우팅을 설정합니다.",
         "details": "1. backend/routers/convert.py에 POST /api/convert 라우터를 구현합니다. 2. backend/main.py에서 FastAPI 앱을 초기화하고 CORSMiddleware를 설정합니다. 3. /health 엔드포인트를 추가합니다. 4. frontend/ 폴더를 정적 파일로 서빙하도록 StaticFiles 설정을 추가합니다.",
         "testStrategy": "uvicorn main:app --reload 실행 후 http://localhost:8000/docs (Swagger UI)에서 /health 및 /api/convert API가 정상 작동하는지 테스트합니다.",
         "priority": "high",
         "dependencies": [
-          4
+          "4"
         ],
-        "status": "pending",
-        "subtasks": []
+        "status": "done",
+        "subtasks": [],
+        "updatedAt": "2026-12-28T06:20:17.755Z"
       },
       {
-        "id": 6,
+        "id": "6",
         "title": "프론트엔드 UI 레이아웃 및 스타일 구현",
         "description": "사용자 인터페이스를 위한 HTML과 CSS를 작성합니다.",
         "details": "1. frontend/index.html에 텍스트 입력창(textarea), 수신 대상 선택 버튼 4개, 변환 버튼, 결과 출력창을 구성합니다. 2. frontend/css/style.css에 기본 레이아웃과 버튼의 active 상태 스타일을 정의합니다.",
         "testStrategy": "브라우저에서 index.html을 열어 모든 UI 요소가 기획서대로 배치되었는지 확인합니다.",
         "priority": "medium",
         "dependencies": [
-          1
+          "1"
         ],
         "status": "pending",
         "subtasks": []
       },
       {
-        "id": 7,
+        "id": "7",
         "title": "프론트엔드 자바스크립트 기능 구현",
         "description": "API 호출, 로딩 표시, 결과 복사 등 동적 기능을 구현합니다.",
         "details": "1. frontend/js/app.js에서 수신 대상 버튼 클릭 시 active 클래스 토글 로직을 구현합니다. 2. fetch API를 사용하여 백엔드 /api/convert에 데이터를 전송하고 결과를 화면에 표시합니다. 3. API 호출 중 로딩 인디케이터를 표시하고, 결과 복사 기능을 구현합니다.",
         "testStrategy": "브라우저 콘솔을 확인하며 버튼 클릭, API 호출, 결과 출력 및 복사 기능이 정상 작동하는지 통합 테스트를 수행합니다.",
         "priority": "high",
         "dependencies": [
-          5,
-          6
+          "5",
+          "6"
         ],
         "status": "pending",
         "subtasks": [
@@ -97,7 +102,8 @@
             "dependencies": [],
             "details": "frontend/js/app.js에서 각 버튼에 이벤트 리스너를 등록하여 선택된 대상을 관리하고, 변환 버튼 클릭 시 텍스트 입력 여부를 체크하여 사용자에게 알림을 제공합니다.",
             "status": "pending",
-            "testStrategy": "브라우저에서 버튼 클릭 시 색상 변경 확인 및 빈 텍스트 입력 시 경고 메시지 출력 여부를 확인합니다."
+            "testStrategy": "브라우저에서 버튼 클릭 시 색상 변경 확인 및 빈 텍스트 입력 시 경고 메시지 출력 여부를 확인합니다.",
+            "parentId": "undefined"
           },
           {
             "id": 2,
@@ -108,7 +114,8 @@
             ],
             "details": "fetch API의 POST 메서드를 사용하여 JSON 데이터를 전송하고, 응답 데이터를 수신하여 처리하는 비동기 함수를 작성합니다. Content-Type 헤더 설정을 포함합니다.",
             "status": "pending",
-            "testStrategy": "개발자 도구의 네트워크 탭을 통해 요청 페이로드와 응답 데이터 형식이 API 명세와 일치하는지 확인합니다."
+            "testStrategy": "개발자 도구의 네트워크 탭을 통해 요청 페이로드와 응답 데이터 형식이 API 명세와 일치하는지 확인합니다.",
+            "parentId": "undefined"
           },
           {
             "id": 3,
@@ -119,7 +126,8 @@
             ],
             "details": "CSS 클래스 제어를 통해 로딩 스피너를 노출하고, button.disabled 속성을 활용하여 API 응답이 오기 전까지 중복 요청을 방지하는 로직을 구현합니다.",
             "status": "pending",
-            "testStrategy": "API 호출 중 버튼 클릭 불가 상태를 확인하고 로딩 애니메이션이 정상적으로 노출되는지 검증합니다."
+            "testStrategy": "API 호출 중 버튼 클릭 불가 상태를 확인하고 로딩 애니메이션이 정상적으로 노출되는지 검증합니다.",
+            "parentId": "undefined"
           },
           {
             "id": 4,
@@ -131,7 +139,8 @@
             ],
             "details": "innerText 또는 textContent를 사용하여 변환된 텍스트를 결과창에 삽입하고, try-catch 문을 통해 서버 에러나 네트워크 장애 시 사용자에게 적절한 피드백을 제공합니다.",
             "status": "pending",
-            "testStrategy": "성공 시 결과 텍스트 노출을 확인하고, 서버 오류 상황을 강제하여 에러 문구가 정상적으로 표시되는지 확인합니다."
+            "testStrategy": "성공 시 결과 텍스트 노출을 확인하고, 서버 오류 상황을 강제하여 에러 문구가 정상적으로 표시되는지 확인합니다.",
+            "parentId": "undefined"
           },
           {
             "id": 5,
@@ -142,28 +151,33 @@
             ],
             "details": "navigator.clipboard.writeText API를 사용하여 결과 텍스트를 복사하고, 복사 완료 시 사용자에게 알림을 표시합니다. 전체 사용자 흐름에 대한 통합 테스트를 수행합니다.",
             "status": "pending",
-            "testStrategy": "복사 버튼 클릭 후 메모장에 붙여넣기를 수행하여 텍스트 일치 여부를 확인하고 전체 시나리오를 최종 점검합니다."
+            "testStrategy": "복사 버튼 클릭 후 메모장에 붙여넣기를 수행하여 텍스트 일치 여부를 확인하고 전체 시나리오를 최종 점검합니다.",
+            "parentId": "undefined"
           }
         ]
       },
       {
-        "id": 8,
+        "id": "8",
         "title": "Vercel 배포 및 최종 검증",
         "description": "Vercel 플랫폼을 통해 서비스를 배포하고 최종 동작을 확인합니다.",
         "details": "1. vercel.json 파일을 작성하여 프론트엔드와 백엔드 라우팅을 설정합니다. 2. GitHub 저장소를 Vercel에 연결합니다. 3. Vercel 대시보드에서 UPSTAGE_API_KEY 환경 변수를 등록합니다. 4. 배포된 URL에서 실제 변환 기능이 작동하는지 확인합니다.",
         "testStrategy": "배포된 퍼블릭 URL에 접속하여 텍스트 변환 및 복사 기능이 로컬 환경과 동일하게 작동하는지 최종 확인합니다.",
         "priority": "medium",
         "dependencies": [
-          7
+          "7"
         ],
         "status": "pending",
         "subtasks": []
       }
     ],
     "metadata": {
-      "created": "2026-12-28T04:21:23.939Z",
-      "updated": "2026-12-28T04:21:23.939Z",
-      "description": "Tasks for master context"
+      "version": "1.0.0",
+      "lastModified": "2026-12-28T06:20:17.755Z",
+      "taskCount": 8,
+      "completedCount": 5,
+      "tags": [
+        "master"
+      ]
     }
   }
 }
