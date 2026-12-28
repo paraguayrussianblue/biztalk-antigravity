@@ -173,13 +173,14 @@
         "dependencies": [
           "7"
         ],
-        "status": "pending",
-        "subtasks": []
+        "status": "in-progress",
+        "subtasks": [],
+        "updatedAt": "2026-12-28T07:35:08.601Z"
       }
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-28T07:24:34.346Z",
+      "lastModified": "2026-12-28T07:35:08.601Z",
       "taskCount": 8,
       "completedCount": 7,
       "tags": [

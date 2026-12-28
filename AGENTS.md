@@ -31,7 +31,8 @@ biztalk_antigravity/
 ├── 개요서_업무말투변환기.md          # 서비스 배경 및 사용자 관점 개요
 ├── .env                             # 환경 변수 및 API 키 (절대 열람/출력/커밋 금지)
 ├── .env.example                     # API 키 템플릿
-├── .gitignore                       # Git 제외 규칙 (.env, .venv/, __pycache__/ 등 포함)
+├── .gitignore                       # Git 제외 규칙 (.env, .venv/, __pycache__/, test_results/ 등 포함)
+├── vercel.json                      # Vercel Services 배포 설정 (frontend/ + backend/ 동시 배포)
 ├── .agents/
 │   ├── mcp_config.json              # 프로젝트 MCP 설정
 │   └── skills/
